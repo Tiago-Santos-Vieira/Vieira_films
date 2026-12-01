@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b2ff7">
+<meta name="robots" content="noindex">
+<title>Um presente para você! 🎁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:"Baloo 2",system-ui,sans-serif;
+    min-height:100dvh;overflow:hidden;color:#fff;
+    background:linear-gradient(135deg,#ff4d8d,#ff9a3c,#ffd23f,#3ddc97,#3fa9ff,#9b5cff);
+    background-size:400% 400%;animation:fundo 14s ease infinite;
+    display:flex;align-items:center;justify-content:center;
+    user-select:none;-webkit-user-select:none;
+    padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+  }
+  @keyframes fundo{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+  /* bolinhas flutuando no fundo */
+  .bolhas{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .bolhas span{position:absolute;bottom:-60px;border-radius:50%;background:rgba(255,255,255,.28);animation:sobe linear infinite}
+  @keyframes sobe{to{transform:translateY(-115dvh) rotate(360deg)}}
+
+  .cena{position:relative;width:100%;max-width:420px;text-align:center;z-index:2}
+  .tela{transition:opacity .5s ease,transform .5s ease}
+  .tela.some{opacity:0;transform:scale(.85);pointer-events:none;position:absolute;inset:0}
+
+  h1{font-size:clamp(34px,10vw,48px);font-weight:800;line-height:1.05;
+     text-shadow:0 3px 0 #6a1fd6,0 8px 18px rgba(70,20,150,.35);margin-bottom:6px;animation:entra .8s cubic-bezier(.2,1.4,.4,1) both}
+  .sub,.en,.parabens{text-shadow:0 2px 8px rgba(70,20,150,.5)}
+  .sub{font-size:19px;font-weight:600;opacity:.95;animation:entra .8s .15s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes entra{from{opacity:0;transform:translateY(24px) scale(.9)}}
+
+  /* presente */
+  .presente{width:min(240px,62vw);margin:34px auto 18px;display:block;background:none;border:0;cursor:pointer;
+            animation:balanca 1.6s ease-in-out infinite;filter:drop-shadow(0 18px 22px rgba(0,0,0,.25))}
+  .presente:active{transform:scale(.94)}
+  @keyframes balanca{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-10px)}}
+  .presente svg{width:100%;height:auto;overflow:visible}
+  .tampa{transform-origin:50% 100%;transform-box:fill-box}
+  .presente.abrindo{animation:treme .5s linear both}
+  .presente.abrindo .tampa{animation:voa .7s .45s cubic-bezier(.3,.7,.4,1) forwards}
+  @keyframes treme{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg) scale(1.05)}40%{transform:rotate(10deg) scale(1.08)}60%{transform:rotate(-8deg) scale(1.1)}80%{transform:rotate(8deg) scale(1.1)}}
+  @keyframes voa{to{transform:translate(40px,-260px) rotate(50deg);opacity:0}}
+
+  .dica{display:inline-block;background:#fff;color:#7b2ff7;font-weight:800;font-size:20px;
+        padding:12px 26px;border-radius:999px;box-shadow:0 6px 0 rgba(0,0,0,.12);animation:pulsa 1.2s ease-in-out infinite}
+  @keyframes pulsa{50%{transform:scale(1.08)}}
+
+  /* resultado */
+  .resultado{display:none}
+  .resultado.mostra{display:block}
+  .sorvete{width:min(200px,52vw);margin:6px auto 10px;display:block;
+           animation:pula .9s cubic-bezier(.2,1.6,.4,1) both, flutua 2.4s 1s ease-in-out infinite;
+           filter:drop-shadow(0 16px 18px rgba(0,0,0,.25))}
+  @keyframes pula{from{transform:scale(0) rotate(-30deg)}}
+  @keyframes flutua{50%{transform:translateY(-12px) rotate(3deg)}}
+  .resultado .parabens{font-size:22px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+                       animation:entra .6s .3s both}
+  .resultado h2{font-size:clamp(36px,11vw,52px);font-weight:800;line-height:1.02;
+                text-shadow:0 3px 0 #6a1fd6,0 8px 18px rgba(70,20,150,.35);animation:entra .7s .5s cubic-bezier(.2,1.4,.4,1) both}
+  .resultado .en{margin-top:8px;font-size:20px;font-weight:600;opacity:.95;animation:entra .7s .7s both}
+  .cartao{margin-top:22px;background:rgba(255,255,255,.95);color:#4a2a8a;border-radius:22px;padding:14px 18px;
+          font-size:17px;font-weight:600;box-shadow:0 8px 0 rgba(0,0,0,.1);animation:entra .7s .9s both}
+
+  canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+  }
+</style>
+</head>
+<body>
+<div class="bolhas" id="bolhas"></div>
+<canvas id="confete"></canvas>
+
+<main class="cena">
+  <section class="tela" id="telaPresente">
+    <h1>Um presente<br>para você! 🎉</h1>
+    <p class="sub">A gift for you!</p>
+
+    <button class="presente" id="presente" aria-label="Abrir o presente">
+      <svg viewBox="0 0 200 210" aria-hidden="true">
+        <!-- caixa -->
+        <rect x="22" y="88" width="156" height="116" rx="12" fill="#ff4d8d"/>
+        <rect x="22" y="88" width="156" height="20" fill="#e23774"/>
+        <rect x="86" y="88" width="28" height="116" fill="#ffd23f"/>
+        <circle cx="52" cy="140" r="7" fill="#fff" opacity=".5"/>
+        <circle cx="150" cy="168" r="6" fill="#fff" opacity=".5"/>
+        <circle cx="60" cy="182" r="4" fill="#fff" opacity=".5"/>
+        <circle cx="146" cy="126" r="4" fill="#fff" opacity=".5"/>
+        <!-- tampa com laço -->
+        <g class="tampa">
+          <path d="M100 58 C70 20 34 30 46 52 C54 66 84 62 100 58Z" fill="#ffd23f" stroke="#f0b400" stroke-width="3"/>
+          <path d="M100 58 C130 20 166 30 154 52 C146 66 116 62 100 58Z" fill="#ffd23f" stroke="#f0b400" stroke-width="3"/>
+          <rect x="12" y="56" width="176" height="36" rx="10" fill="#ff6fa3"/>
+          <rect x="84" y="56" width="32" height="36" fill="#ffd23f"/>
+          <circle cx="100" cy="58" r="11" fill="#f0b400"/>
+        </g>
+      </svg>
+    </button>
+
+    <span class="dica">👆 Toque no presente!</span>
+  </section>
+
+  <section class="tela resultado" id="telaResultado" aria-live="polite">
+    <svg class="sorvete" viewBox="0 0 200 260" aria-hidden="true">
+      <!-- casquinha -->
+      <path d="M58 128 L100 252 L142 128Z" fill="#f4b860"/>
+      <path d="M70 140 L128 200 M86 132 L136 182 M64 160 L116 212 M130 140 L72 200 M114 132 L64 182 M136 160 L84 212" stroke="#d9913a" stroke-width="4" stroke-linecap="round"/>
+      <!-- bolas -->
+      <circle cx="72" cy="112" r="36" fill="#ff8fb8"/>
+      <circle cx="128" cy="112" r="36" fill="#8fe3c0"/>
+      <circle cx="100" cy="72" r="40" fill="#b48cff"/>
+      <path d="M44 124 q10 16 22 2 q12 16 24 0 q12 16 22 0 q12 16 24 0 q12 16 22 -2" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+      <!-- calda e cereja -->
+      <path d="M66 64 q8 -30 34 -32 q26 2 34 32 q-6 10 -12 0 q-6 14 -14 2 q-8 12 -14 -2 q-8 10 -14 2 q-8 8 -14 -2Z" fill="#7a3b1c"/>
+      <circle cx="104" cy="26" r="13" fill="#ff2e4d"/>
+      <path d="M104 14 q6 -14 18 -12" stroke="#2f8f4e" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="99" cy="22" r="4" fill="#fff" opacity=".7"/>
+      <!-- granulado -->
+      <g stroke-width="5" stroke-linecap="round">
+        <path d="M84 52 l6 -3" stroke="#ffd23f"/><path d="M116 50 l5 4" stroke="#3fa9ff"/>
+        <path d="M96 60 l2 6" stroke="#fff"/><path d="M60 100 l6 2" stroke="#ffd23f"/>
+        <path d="M138 98 l-4 5" stroke="#ff4d8d"/><path d="M78 92 l3 5" stroke="#3fa9ff"/>
+        <path d="M124 120 l6 -1" stroke="#fff"/><path d="M68 124 l4 4" stroke="#7b2ff7"/>
+      </g>
+    </svg>
+    <p class="parabens">🎉 Parabéns! 🎉</p>
+    <h2>Você ganhou<br>um sorvete! 🍦</h2>
+    <p class="en">You won an ice cream!</p>
+    <p class="cartao">Mostre esta tela para o professor para pegar o seu prêmio 😉</p>
+  </section>
+</main>
+
+<script>
+  // bolinhas do fundo
+  const bolhas = document.getElementById('bolhas');
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElement('span');
+    const t = 14 + Math.random() * 46;
+    s.style.width = s.style.height = t + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.animationDuration = 7 + Math.random() * 9 + 's';
+    s.style.animationDelay = -Math.random() * 14 + 's';
+    bolhas.appendChild(s);
+  }
+
+  // confete
+  const cv = document.getElementById('confete');
+  const ctx = cv.getContext('2d');
+  let pecas = [], rodando = false;
+  function ajusta(){ const d = devicePixelRatio || 1; cv.width = innerWidth * d; cv.height = innerHeight * d; ctx.setTransform(d,0,0,d,0,0); }
+  ajusta(); addEventListener('resize', ajusta);
+  const cores = ['#ff4d8d','#ffd23f','#3ddc97','#3fa9ff','#9b5cff','#ff9a3c','#ffffff'];
+  function explode(x, y, n){
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 9;
+      pecas.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, g: .22 + Math.random() * .1,
+        w: 6 + Math.random() * 7, h: 8 + Math.random() * 10, r: Math.random() * 6, vr: (Math.random() - .5) * .4,
+        c: cores[i % cores.length], vida: 160 + Math.random() * 80, redondo: Math.random() < .3});
+    }
+    if (!rodando) { rodando = true; requestAnimationFrame(passo); }
+  }
+  function passo(){
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    pecas = pecas.filter(p => p.vida-- > 0 && p.y < innerHeight + 40);
+    for (const p of pecas) {
+      p.vx *= .985; p.vy += p.g; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      if (p.redondo) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, 7); ctx.fill(); }
+      else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r)));
+      ctx.restore();
+    }
+    if (pecas.length) requestAnimationFrame(passo); else { rodando = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+
+  // abrir o presente
+  const presente = document.getElementById('presente');
+  let aberto = false;
+  presente.addEventListener('click', () => {
+    if (aberto) return; aberto = true;
+    if (navigator.vibrate) navigator.vibrate([60, 40, 120]);
+    presente.classList.add('abrindo');
+    const r = presente.getBoundingClientRect();
+    setTimeout(() => explode(r.left + r.width / 2, r.top + r.height / 2, 180), 600);
+    setTimeout(() => {
+      document.getElementById('telaPresente').classList.add('some');
+      document.getElementById('telaResultado').classList.add('mostra');
+      setTimeout(() => { explode(innerWidth * .15, innerHeight * .3, 70); explode(innerWidth * .85, innerHeight * .3, 70); }, 500);
+    }, 1150);
+  });
+</script>
+</body>
+</html>
