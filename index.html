@@ -1,711 +1,319 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<!doctype html>
+<html lang="pt-BR" class="no-js">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tiago Vieira | Videomaker & Web Designer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&display=swap');
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: #050505;
-            color: #e5e5e5;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* --- BACKGROUND ANIMADO --- */
-        .animated-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            background-color: #050505;
-            overflow: hidden;
-        }
-        
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.3;
-            animation: float 15s infinite ease-in-out alternate;
-        }
-
-        .blob-1 { top: -10%; left: -10%; width: 60vw; height: 60vw; background: #4c1d95; animation-duration: 20s; }
-        .blob-2 { bottom: -20%; right: -10%; width: 70vw; height: 70vw; background: #8A2BE2; animation-delay: -5s; animation-duration: 25s; }
-        .blob-3 { top: 40%; left: 40%; width: 40vw; height: 40vw; background: #2e1065; animation-delay: -10s; opacity: 0.2; }
-
-        @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(30px, 50px) scale(1.1); }
-            100% { transform: translate(-20px, -30px) scale(0.9); }
-        }
-
-        .noise-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0.04;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
-
-        /* --- Custom Scrollbar --- */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #0a0a0a; }
-        ::-webkit-scrollbar-thumb { background: #4c1d95; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #8A2BE2; }
-
-        /* --- Styles --- */
-        .glass-card {
-            background: rgba(20, 20, 20, 0.6);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-        }
-        .glass-card:hover {
-            border-color: rgba(138, 43, 226, 0.4);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 40px -10px rgba(138, 43, 226, 0.2);
-        }
-
-        .btn-glow {
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .btn-glow:hover {
-            box-shadow: 0 0 25px rgba(138, 43, 226, 0.5);
-            transform: translateY(-2px);
-        }
-
-        .slider-container { scroll-behavior: auto; }
-        .slider-container::-webkit-scrollbar { height: 6px; }
-        .slider-container::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); margin: 0 10%; border-radius: 10px; }
-        .slider-container::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
-        .slider-container::-webkit-scrollbar-thumb:hover { background: #8A2BE2; }
-
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-
-        .play-btn-pulse { animation: pulse-shadow 2s infinite; }
-        @keyframes pulse-shadow {
-            0% { box-shadow: 0 0 0 0 rgba(138, 43, 226, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(138, 43, 226, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(138, 43, 226, 0); }
-        }
-
-        .cursor-grab { cursor: grab; }
-        .cursor-grabbing { cursor: grabbing; }
-    </style>
-    <!-- Meta Pixel Code -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiago Vieira | Conteúdo para redes e sites que vendem</title>
+<meta name="description" content="Tiago Vieira cria sites, landing pages e páginas de links que vendem, e conteúdo para redes que prende a atenção: Reels, roteiro, gravação e edição. Peça seu orçamento pelo WhatsApp.">
+<meta name="theme-color" content="#0d0d10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tiago Vieira | Conteúdo & Sites">
+<meta property="og:description" content="Conteúdo que prende. Sites que vendem.">
+<meta property="og:image" content="https://tiagovieira-films.vercel.app/assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/tiago-topo.webp" imagesrcset="assets/img/tiago-topo-760.webp 760w, assets/img/tiago-topo.webp 1487w" imagesizes="(max-width: 899px) 72vw, 46vw">
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="assets/css/site.css">
 <script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2765851380415973');
-fbq('track', 'PageView');
+  document.documentElement.classList.replace('no-js', 'js');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('sem-movimento');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2765851380415973&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+<!-- Pixel da Meta (o mesmo do site antigo) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2765851380415973');fbq('track','PageView');
+</script>
 </head>
-<body class="antialiased selection:bg-purple-900 selection:text-white">
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-    <div class="animated-bg">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
+<header class="nav" data-nav>
+  <a class="nav_logo" href="#inicio" aria-label="Tiago Vieira, voltar ao início"><img src="assets/img/concha.svg" width="2935" height="2774" alt=""></a>
+  <nav class="nav_links" aria-label="Seções">
+    <a href="#servicos">Serviços</a>
+    <a href="#sites">Sites</a>
+    <a href="#videos">Vídeos</a>
+    <a href="#sobre">Sobre</a>
+  </nav>
+  <a class="btn btn--ouro btn--peq" href="https://wa.me/5573981579948?text=Ol%C3%A1%2C%20Tiago!%20Vim%20pelo%20seu%20site%20e%20quero%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Orçamento</a>
+</header>
+
+<main id="conteudo">
+
+  <!-- 1. TOPO: moldura dourada, faixa de serviços, palavra gigante atrás da foto -->
+  <section class="topo" id="inicio">
+    <div class="topo_luz" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="topo_moldura" aria-hidden="true"></div>
+
+    <div class="faixa" aria-label="Serviços">
+      <div class="faixa_trilho">
+        <ul class="faixa_lista">
+          <li>Sites e landing pages</li><li>Página de links para a bio</li><li>Conteúdo para redes</li><li>Reels e TikTok</li><li>Vídeo institucional</li><li>Cobertura de eventos</li>
+        </ul>
+        <ul class="faixa_lista" aria-hidden="true">
+          <li>Sites e landing pages</li><li>Página de links para a bio</li><li>Conteúdo para redes</li><li>Reels e TikTok</li><li>Vídeo institucional</li><li>Cobertura de eventos</li>
+        </ul>
+      </div>
     </div>
-    <div class="noise-overlay"></div>
 
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-black/70 backdrop-blur-xl border-b border-white/5 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <div class="flex-shrink-0 transition-transform duration-300 hover:scale-105">
-                    <a href="#" class="block h-20">
-                        <img src="logo.png" alt="Tiago Vieira Logo" class="h-full w-auto object-contain drop-shadow-[0_0_10px_rgba(138,43,226,0.4)]">
-                    </a>
-                </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-8">
-                        <a href="#home" class="text-gray-300 hover:text-[#8A2BE2] px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-white/5">Início</a>
-                        <a href="#sobre" class="text-gray-300 hover:text-[#8A2BE2] px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-white/5">Sobre Mim</a>
-                        <a href="#servicos" class="text-gray-300 hover:text-[#8A2BE2] px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-white/5">Serviços</a>
-                        <a href="#portfolio" class="text-gray-300 hover:text-[#8A2BE2] px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-white/5">Portfólio</a>
-                        <a href="#contato" class="bg-white text-black hover:bg-[#8A2BE2] hover:text-white px-5 py-2.5 rounded-full text-sm font-bold transition-all shadow-lg hover:shadow-purple-500/30">Contato</a>
-                    </div>
-                </div>
-                <div class="-mr-2 flex md:hidden">
-                    <button type="button" onclick="toggleMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-white/10 focus:outline-none transition-colors">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
+    <div class="topo_marca" data-entra>
+      <img src="assets/img/logo-nome.svg" width="461" height="47" alt="Tiago Vieira">
+      <p>Criador digital</p>
+    </div>
+
+    <div class="topo_frase" data-entra>
+      <p>Conteúdo que prende.<br>Sites que vendem.</p>
+      <a class="link-ouro" href="https://wa.me/5573981579948?text=Ol%C3%A1%2C%20Tiago!%20Vim%20pelo%20seu%20site%20e%20quero%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Fazer orçamento <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <p class="topo_palavra" aria-hidden="true"><span>CRIATIVO</span></p>
+
+    <img class="topo_foto" src="assets/img/tiago-topo.webp" srcset="assets/img/tiago-topo-760.webp 760w, assets/img/tiago-topo.webp 1487w" sizes="(max-width: 899px) 72vw, 46vw" width="1487" height="1909" alt="Tiago Vieira de blusa preta, com um notebook debaixo do braço, olhando o relógio" fetchpriority="high">
+
+    <ul class="topo_redes" data-entra>
+      <li><a href="https://instagram.com/tiagovieira.films" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>tiagovieira.films</a></li>
+      <li><a href="https://wa.me/5573981579948" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.4-4.7A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.4 8.1c-.4.2-.9.9-.9 1.5 0 1.5 2.8 4.9 5.7 5.8.7.2 1.5-.1 2-.6l.6-.8-2.1-1-.8.8c-1.5-.6-2.5-1.6-3.1-3.1l.7-.7-1.1-2Z"/></svg>(73) 98157-9948</a></li>
+    </ul>
+
+    <h1 class="topo_titulo" data-entra><span class="sr-only">Tiago Vieira: </span>Conteúdo &amp; Sites</h1>
+
+    <p class="topo_texto" data-entra>Eu crio o conteúdo que faz as pessoas pararem no seu perfil e o site que transforma essa visita em cliente. Do roteiro do Reels ao site no ar, a sua marca fala uma língua só.</p>
+
+    <div class="topo_acoes" data-entra>
+      <a class="btn btn--ouro" href="https://wa.me/5573981579948?text=Ol%C3%A1%2C%20Tiago!%20Vim%20pelo%20seu%20site%20e%20quero%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Fazer orçamento</a>
+      <a class="btn btn--linha" href="#sites">Ver trabalhos</a>
+    </div>
+  </section>
+
+  <!-- 2. SERVIÇOS -->
+  <section class="secao" id="servicos">
+    <div class="wrap">
+      <p class="rotulo">O que eu faço</p>
+      <h2 class="titulo">Do feed <em>ao site.</em></h2>
+      <p class="lead">Quem te descobre no Instagram precisa encontrar um site à altura. Eu cuido das duas pontas.</p>
+
+      <div class="servicos">
+        <article class="cartao servico">
+          <span class="servico_n">01</span>
+          <h3>Sites &amp; landing pages</h3>
+          <p>Página de links para a bio, site completo ou landing page para anúncio. Rápidos no celular, com a cara da sua marca e o WhatsApp a um toque em cada tela.</p>
+          <ul class="lista">
+            <li>Página de links para o Instagram</li>
+            <li>Site institucional</li>
+            <li>Landing page para anúncios</li>
+            <li>Formulário que abre o seu WhatsApp</li>
+            <li>Publicação e domínio configurados</li>
+          </ul>
+          <a class="btn btn--ouro" href="https://wa.me/5573981579948?text=Ol%C3%A1%2C%20Tiago!%20Quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener noreferrer">Quero um site</a>
+        </article>
+        <article class="cartao servico">
+          <span class="servico_n">02</span>
+          <h3>Conteúdo para redes</h3>
+          <p>Reels e vídeos curtos feitos para segurar a atenção nos primeiros segundos, do roteiro à edição final, prontos para postar.</p>
+          <ul class="lista">
+            <li>Reels e TikTok</li>
+            <li>Roteiro e gancho</li>
+            <li>Gravação e edição</li>
+            <li>Legendas e motion design</li>
+            <li>Vídeos para anúncios</li>
+          </ul>
+          <a class="btn btn--linha" href="https://wa.me/5573981579948?text=Ol%C3%A1%2C%20Tiago!%20Quero%20um%20or%C3%A7amento%20de%20conte%C3%BAdo%20para%20redes." target="_blank" rel="noopener noreferrer">Quero conteúdo</a>
+        </article>
+      </div>
+
+      <div class="tambem">
+        <p class="tambem_t">Também faço</p>
+        <div class="tambem_item"><h3>Vídeo institucional</h3><p>Apresentação, manifesto e depoimentos que passam autoridade.</p></div>
+        <div class="tambem_item"><h3>Cobertura de eventos</h3><p>Casamentos, festas, shows e eventos corporativos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SITES NO AR -->
+  <section class="secao secao--alt" id="sites">
+    <div class="wrap">
+      <p class="rotulo">Sites no ar</p>
+      <h2 class="titulo">Sites que <em>eu entreguei.</em></h2>
+      <p class="lead">Cada cliente ganha uma página de links para a bio e um site com a identidade dele. Abra e navegue.</p>
+
+      <div class="projetos">
+        <article class="projeto">
+          <a class="projeto_telas" href="https://natanalmeidaadvocacia.com.br/site" target="_blank" rel="noopener noreferrer" aria-label="Abrir o site do Natan Almeida Advocacia">
+            <span class="tela tela--pc"><img src="assets/img/portfolio/natan-site.webp" srcset="assets/img/portfolio/natan-site-720.webp 720w, assets/img/portfolio/natan-site.webp 1200w" sizes="(max-width: 899px) 90vw, 56vw" width="1200" height="750" loading="lazy" alt="Topo do site do Natan Almeida Advocacia"></span>
+            <span class="tela tela--cel"><img src="assets/img/portfolio/natan-links.webp" width="390" height="844" loading="lazy" alt="Página de links do Natan Almeida no celular"></span>
+          </a>
+          <div class="projeto_info">
+            <span class="projeto_n">01</span>
+            <h3>Natan Almeida Advocacia</h3>
+            <p class="projeto_tipo">Advocacia previdenciária</p>
+            <p>Página de links para o Instagram e site institucional com rolagem cinematográfica.</p>
+            <a class="link-ouro" href="https://natanalmeidaadvocacia.com.br/" target="_blank" rel="noopener noreferrer">Ver site <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="projeto">
+          <a class="projeto_telas" href="https://laysatavaresnutri.vercel.app/site/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o site da Laysa Tavares">
+            <span class="tela tela--pc"><img src="assets/img/portfolio/laysa-site.webp" srcset="assets/img/portfolio/laysa-site-720.webp 720w, assets/img/portfolio/laysa-site.webp 1200w" sizes="(max-width: 899px) 90vw, 56vw" width="1200" height="750" loading="lazy" alt="Topo do site da nutricionista Laysa Tavares"></span>
+            <span class="tela tela--cel"><img src="assets/img/portfolio/laysa-links.webp" width="390" height="844" loading="lazy" alt="Página de links da Laysa Tavares no celular"></span>
+          </a>
+          <div class="projeto_info">
+            <span class="projeto_n">02</span>
+            <h3>Laysa Tavares</h3>
+            <p class="projeto_tipo">Nutricionista</p>
+            <p>Página de links e site com o logo dela se escrevendo na abertura e agendamento direto no WhatsApp.</p>
+            <a class="link-ouro" href="https://laysatavaresnutri.vercel.app/" target="_blank" rel="noopener noreferrer">Ver site <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="projeto">
+          <a class="projeto_telas" href="https://gustavocarvalhotrainer.com/site/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o site do Gustavo Carvalho">
+            <span class="tela tela--pc"><img src="assets/img/portfolio/gustavo-site.webp" srcset="assets/img/portfolio/gustavo-site-720.webp 720w, assets/img/portfolio/gustavo-site.webp 1200w" sizes="(max-width: 899px) 90vw, 56vw" width="1200" height="750" loading="lazy" alt="Topo do site do personal trainer Gustavo Carvalho"></span>
+            <span class="tela tela--cel"><img src="assets/img/portfolio/gustavo-links.webp" width="390" height="844" loading="lazy" alt="Página de links do Gustavo Carvalho no celular"></span>
+          </a>
+          <div class="projeto_info">
+            <span class="projeto_n">03</span>
+            <h3>Gustavo Carvalho</h3>
+            <p class="projeto_tipo">Personal trainer e nutricionista</p>
+            <p>Página de links para a bio e site com o método, os planos e os resultados dos alunos, com animações em toda a rolagem.</p>
+            <a class="link-ouro" href="https://gustavocarvalhotrainer.com/" target="_blank" rel="noopener noreferrer">Ver site <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. VÍDEOS -->
+  <section class="secao" id="videos">
+    <div class="wrap">
+      <div class="cabeca-linha">
+        <div>
+          <p class="rotulo">Conteúdo &amp; vídeo</p>
+          <h2 class="titulo">Vídeos que <em>eu produzi.</em></h2>
         </div>
-        <div class="hidden md:hidden bg-zinc-950/95 backdrop-blur-xl border-b border-white/10" id="mobile-menu">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#home" class="text-gray-300 hover:text-[#8A2BE2] block px-3 py-2 rounded-md text-base font-medium" onclick="toggleMenu()">Início</a>
-                <a href="#sobre" class="text-gray-300 hover:text-[#8A2BE2] block px-3 py-2 rounded-md text-base font-medium" onclick="toggleMenu()">Sobre Mim</a>
-                <a href="#servicos" class="text-gray-300 hover:text-[#8A2BE2] block px-3 py-2 rounded-md text-base font-medium" onclick="toggleMenu()">Serviços</a>
-                <a href="#portfolio" class="text-gray-300 hover:text-[#8A2BE2] block px-3 py-2 rounded-md text-base font-medium" onclick="toggleMenu()">Portfólio</a>
-                <a href="#contato" class="text-[#8A2BE2] font-bold block px-3 py-2 rounded-md text-base" onclick="toggleMenu()">Contato</a>
-            </div>
+        <div class="cabeca-links"><a class="link-ouro" href="https://instagram.com/tiagovieira.films" target="_blank" rel="noopener noreferrer">Ver mais no Instagram <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="videos">
+        <button class="video" type="button" data-insta="DfiUtEoM-HQ" aria-label="Assistir: Bate-bola com a Doc">
+          <span class="video_capa"><img src="assets/img/videos/daiana.webp" width="640" height="1138" loading="lazy" alt=""><span class="video_play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></svg></span><span class="video_origem">Instagram</span></span>
+          <span class="video_t">Bate-bola com a Doc</span><span class="video_c">Dra. Daiana Diniz</span>
+        </button>
+        <button class="video" type="button" data-insta="DeestQTR8nh" aria-label="Assistir: Casamento Karen e Wilton">
+          <span class="video_capa"><img src="assets/img/videos/nina.webp" width="640" height="1138" loading="lazy" alt=""><span class="video_play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></svg></span><span class="video_origem">Instagram</span></span>
+          <span class="video_t">Casamento Karen e Wilton</span><span class="video_c">Nina Festas</span>
+        </button>
+        <button class="video" type="button" data-insta="DeaHuxrAbAv" aria-label="Assistir: Voz e violão">
+          <span class="video_capa"><img src="assets/img/videos/emanuel.webp" width="640" height="1138" loading="lazy" alt=""><span class="video_play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></svg></span><span class="video_origem">Instagram</span></span>
+          <span class="video_t">Voz e violão</span><span class="video_c">Emanuel Lacerda</span>
+        </button>
+        <button class="video" type="button" data-insta="Det3lLmK261" aria-label="Assistir: Show na Adega LVM">
+          <span class="video_capa"><img src="assets/img/videos/icaro.webp" width="640" height="1138" loading="lazy" alt=""><span class="video_play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></svg></span><span class="video_origem">Instagram</span></span>
+          <span class="video_t">Show na Adega LVM</span><span class="video_c">Ícaro Bandeira</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. COMO FUNCIONA -->
+  <section class="secao secao--alt" id="processo">
+    <div class="wrap">
+      <p class="rotulo">Como funciona</p>
+      <h2 class="titulo">Do primeiro oi <em>ao resultado no ar.</em></h2>
+      <ol class="passos">
+        <li class="cartao passo"><span class="passo_n">01</span><h3>Conversa</h3><p>Você me conta do seu negócio pelo WhatsApp e eu entendo o que você precisa.</p></li>
+        <li class="cartao passo"><span class="passo_n">02</span><h3>Proposta</h3><p>Envio o que vou fazer, o prazo e o valor, tudo por escrito.</p></li>
+        <li class="cartao passo"><span class="passo_n">03</span><h3>Criação</h3><p>Você acompanha as prévias e pede ajustes antes de tudo ficar pronto.</p></li>
+        <li class="cartao passo"><span class="passo_n">04</span><h3>Entrega</h3><p>Site publicado no seu endereço ou vídeos prontos para postar.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. SOBRE -->
+  <section class="secao" id="sobre">
+    <div class="wrap sobre">
+      <figure class="sobre_foto">
+        <img src="assets/img/tiago-sobre.webp" srcset="assets/img/tiago-sobre-640.webp 640w, assets/img/tiago-sobre.webp 1493w" sizes="(max-width: 899px) 90vw, 40vw" width="1493" height="1866" loading="lazy" alt="Tiago Vieira sorrindo, de camiseta preta, com as mãos juntas">
+      </figure>
+      <div class="sobre_texto">
+        <p class="rotulo">Quem está por trás</p>
+        <h2 class="titulo">Prazer, <em>Tiago Vieira.</em></h2>
+        <p class="lead">Ajudo marcas e profissionais a terem uma presença digital à altura do que entregam.</p>
+        <p>Uno produção de conteúdo e web design para cuidar das duas pontas: o vídeo que chama atenção no feed e o site que fecha o negócio. Vim do audiovisual e levo esse olhar para tudo o que crio.</p>
+        <ul class="selos">
+          <li>Vídeos em 4K</li>
+          <li>Sites rápidos no celular</li>
+          <li>Entrega rápida</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTATO -->
+  <section class="secao secao--alt" id="contato">
+    <div class="wrap contato">
+      <div class="contato_cabeca">
+        <p class="rotulo">Contato</p>
+        <h2 class="titulo">Vamos trabalhar <em>juntos?</em></h2>
+        <p class="lead">Me conta o seu projeto. A mensagem abre no WhatsApp para você conferir antes de enviar. Respondo geralmente em até 24 horas.</p>
+        <ul class="contatos">
+          <li><span>WhatsApp</span><a href="https://wa.me/5573981579948" target="_blank" rel="noopener noreferrer">(73) 98157-9948</a></li>
+          <li><span>E-mail</span><a href="mailto:vieiraaudiovisual05@gmail.com">vieiraaudiovisual05@gmail.com</a></li>
+          <li><span>Instagram</span><a href="https://instagram.com/tiagovieira.films" target="_blank" rel="noopener noreferrer">@tiagovieira.films</a></li>
+          <li><span>YouTube</span><a href="https://www.youtube.com/@TiagoVieiraVideomaker" target="_blank" rel="noopener noreferrer">@TiagoVieiraVideomaker</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/tiago-vieira-aa63b3268" target="_blank" rel="noopener noreferrer">Tiago Vieira</a></li>
+        </ul>
+      </div>
+      <form class="cartao form" id="form-contato" novalidate>
+        <div class="campo">
+          <label for="f-nome">Seu nome</label>
+          <input id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome">
+          <p class="erro" id="e-nome" hidden>Escreva o seu nome.</p>
         </div>
+        <div class="campo">
+          <label for="f-interesse">O que você precisa</label>
+          <select id="f-interesse" name="interesse" required aria-describedby="e-interesse">
+            <option value="">Escolha uma opção</option>
+            <option>Site ou landing page</option>
+            <option>Página de links para a bio</option>
+            <option>Conteúdo para redes</option>
+            <option>Vídeo institucional</option>
+            <option>Cobertura de evento</option>
+            <option>Outro assunto</option>
+          </select>
+          <p class="erro" id="e-interesse" hidden>Escolha uma opção.</p>
+        </div>
+        <div class="campo">
+          <label for="f-msg">Conte um pouco <span class="opcional">(opcional)</span></label>
+          <textarea id="f-msg" name="mensagem" rows="4"></textarea>
+        </div>
+        <button class="btn btn--ouro" type="submit">Abrir conversa no WhatsApp <span aria-hidden="true">↗</span></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape_in">
+    <img class="rodape_logo" src="assets/img/logo-tiago-vieira.svg" width="1104" height="345" loading="lazy" alt="Tiago Vieira">
+    <nav class="rodape_links" aria-label="Rodapé">
+      <a href="#servicos">Serviços</a><a href="#sites">Sites</a><a href="#videos">Vídeos</a><a href="#contato">Contato</a>
     </nav>
+    <p>© 2026 Tiago Vieira</p>
+    <a class="rodape_topo" href="#inicio">Voltar ao início ↑</a>
+  </div>
+</footer>
 
-    <!-- Hero Section -->
-    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
-        <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1579167728798-11d378925947?q=80&w=2074&auto=format&fit=crop" 
-                 alt="Camera Background" 
-                 class="w-full h-full object-cover opacity-20 scale-105 animate-[pulse_10s_ease-in-out_infinite]">
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/40 to-[#050505]"></div>
-        </div>
+<dialog class="modal" id="modal-video" aria-label="Vídeo">
+  <form method="dialog"><button class="modal_fechar" type="submit" aria-label="Fechar vídeo">×</button></form>
+  <div class="modal_quadro"></div>
+</dialog>
 
-        <div class="relative z-10 text-center px-4 reveal active">
-            <div class="inline-block mb-6 px-5 py-2 rounded-full border border-purple-500/30 bg-purple-900/20 backdrop-blur-md shadow-[0_0_15px_rgba(138,43,226,0.2)]">
-                <p class="text-[#8A2BE2] tracking-[0.25em] text-xs md:text-sm font-bold uppercase drop-shadow-md">Tiago Vieira Videomaker</p>
-            </div>
-            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 text-white leading-tight drop-shadow-2xl">
-                Vamos elevar o nível <br/>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-300 to-[#8A2BE2] animate-pulse">do seu negócio</span>
-            </h1>
-            <p class="max-w-2xl mx-auto text-gray-300 text-lg md:text-xl mb-10 font-light drop-shadow-md">
-                Produção Audiovisual & Criação de Landing Pages de Alta Conversão.
-            </p>
-            <div class="flex flex-col md:flex-row gap-5 justify-center">
-                <a href="#portfolio" class="btn-glow px-8 py-4 border border-[#8A2BE2] text-[#8A2BE2] hover:bg-[#8A2BE2] hover:text-white font-bold uppercase tracking-wide rounded-sm backdrop-blur-md">
-                    Ver Portfólio
-                </a>
-                <a href="#contato" class="btn-glow px-8 py-4 bg-white text-black hover:bg-gray-200 font-bold uppercase tracking-wide rounded-sm shadow-[0_0_20px_rgba(255,255,255,0.2)]">
-                    Orçamento
-                </a>
-            </div>
-        </div>
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50">
-            <i class="fas fa-chevron-down text-white text-xl"></i>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="sobre" class="py-24 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-                <div class="relative reveal group">
-                    <div class="absolute -top-6 -left-6 w-32 h-32 border-t-2 border-l-2 border-[#8A2BE2] z-0 transition-all duration-500 group-hover:-top-8 group-hover:-left-8 opacity-70"></div>
-                    <div class="relative rounded-lg overflow-hidden shadow-2xl glass-card border-0">
-                        <div class="absolute inset-0 bg-[#8A2BE2] opacity-0 group-hover:opacity-10 transition-opacity duration-500 z-20"></div>
-                        <img src="IMG_3249.JPG" 
-                             alt="Tiago Vieira" 
-                             class="relative z-10 w-full h-[600px] object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
-                    </div>
-                    <div class="absolute -bottom-6 -right-6 w-32 h-32 border-b-2 border-r-2 border-[#8A2BE2] z-0 transition-all duration-500 group-hover:-bottom-8 group-hover:-right-8 opacity-70"></div>
-                </div>
-                
-                <div class="reveal delay-100">
-                    <h2 class="text-4xl md:text-5xl font-bold mb-8">Quem é <span class="text-[#8A2BE2]">Tiago Vieira?</span></h2>
-                    <p class="text-gray-300 mb-6 leading-relaxed text-lg font-light">
-                        Sou especialista em elevar a presença digital de marcas e profissionais. Combino a arte da produção audiovisual com a estratégia de web design para criar ecossistemas digitais completos.
-                    </p>
-                    <p class="text-gray-300 mb-10 leading-relaxed text-lg font-light">
-                        Seja através de um vídeo cinematográfico ou de uma Landing Page otimizada para vendas, meu foco é entregar resultados reais e profissionalismo para o seu negócio.
-                    </p>
-                    <div class="grid grid-cols-2 gap-6">
-                        <div class="flex items-center space-x-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:border-[#8A2BE2]/50 hover:bg-white/10 transition-all backdrop-blur-sm">
-                            <i class="fas fa-film text-[#8A2BE2] text-3xl drop-shadow-[0_0_5px_rgba(138,43,226,0.5)]"></i>
-                            <span class="font-semibold text-white">Vídeos 4K</span>
-                        </div>
-                        <div class="flex items-center space-x-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:border-[#8A2BE2]/50 hover:bg-white/10 transition-all backdrop-blur-sm">
-                            <i class="fas fa-laptop-code text-[#8A2BE2] text-3xl drop-shadow-[0_0_5px_rgba(138,43,226,0.5)]"></i>
-                            <span class="font-semibold text-white">Web Design</span>
-                        </div>
-                        <div class="flex items-center space-x-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:border-[#8A2BE2]/50 hover:bg-white/10 transition-all backdrop-blur-sm">
-                            <i class="fas fa-clock text-[#8A2BE2] text-3xl drop-shadow-[0_0_5px_rgba(138,43,226,0.5)]"></i>
-                            <span class="font-semibold text-white">Entrega Rápida</span>
-                        </div>
-                        <div class="flex items-center space-x-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:border-[#8A2BE2]/50 hover:bg-white/10 transition-all backdrop-blur-sm">
-                            <i class="fas fa-bullseye text-[#8A2BE2] text-3xl drop-shadow-[0_0_5px_rgba(138,43,226,0.5)]"></i>
-                            <span class="font-semibold text-white">Alta Conversão</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="servicos" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-20 reveal">
-                <span class="text-[#8A2BE2] font-bold tracking-widest uppercase text-sm">Soluções Digitais</span>
-                <h2 class="text-4xl md:text-5xl font-bold mt-3 text-white">Meus Serviços</h2>
-                <div class="w-24 h-1.5 bg-[#8A2BE2] mx-auto mt-6 rounded-full shadow-[0_0_10px_#8A2BE2]"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Service Items -->
-                <div class="glass-card p-10 rounded-2xl group reveal delay-100">
-                    <div class="w-16 h-16 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-[#8A2BE2] group-hover:text-white group-hover:border-[#8A2BE2] transition-all duration-300 shadow-lg text-[#8A2BE2]">
-                        <i class="fas fa-laptop-code text-3xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4 text-white group-hover:text-[#8A2BE2] transition-colors">Criação de Landing Pages</h3>
-                    <p class="text-gray-400 text-base leading-relaxed">
-                        Páginas de alta conversão, rápidas e otimizadas para mobile. Desenvolvo o site ideal para capturar leads e vender produtos.
-                    </p>
-                </div>
-                <div class="glass-card p-10 rounded-2xl group reveal delay-200">
-                    <div class="w-16 h-16 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-[#8A2BE2] group-hover:text-white group-hover:border-[#8A2BE2] transition-all duration-300 shadow-lg text-[#8A2BE2]">
-                        <i class="fas fa-camera text-3xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4 text-white group-hover:text-[#8A2BE2] transition-colors">Cobertura de Eventos</h3>
-                    <p class="text-gray-400 text-base leading-relaxed">
-                        Registro cinematográfico dos seus melhores momentos. Casamentos, festas, shows e eventos corporativos.
-                    </p>
-                </div>
-                <div class="glass-card p-10 rounded-2xl group reveal delay-300">
-                    <div class="w-16 h-16 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-[#8A2BE2] group-hover:text-white group-hover:border-[#8A2BE2] transition-all duration-300 shadow-lg text-[#8A2BE2]">
-                        <i class="fas fa-building text-3xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4 text-white group-hover:text-[#8A2BE2] transition-colors">Vídeos Institucionais</h3>
-                    <p class="text-gray-400 text-base leading-relaxed">
-                        Fortaleça a marca da sua empresa. Vídeos de apresentação, manifestos e depoimentos que transmitem autoridade.
-                    </p>
-                </div>
-                <div class="glass-card p-10 rounded-2xl group reveal delay-400">
-                    <div class="w-16 h-16 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-[#8A2BE2] group-hover:text-white group-hover:border-[#8A2BE2] transition-all duration-300 shadow-lg text-[#8A2BE2]">
-                        <i class="fas fa-mobile-alt text-3xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4 text-white group-hover:text-[#8A2BE2] transition-colors">Social Media</h3>
-                    <p class="text-gray-400 text-base leading-relaxed">
-                        Produção estratégica de vídeos verticais (Reels/TikTok) e conteúdo para redes sociais focado em engajamento.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            
-            <!-- ====== PARTE 1: WEBSITES ====== -->
-            <div class="flex flex-col md:flex-row justify-between items-end mb-10">
-                <div>
-                    <span class="text-[#8A2BE2] font-bold tracking-wider uppercase text-sm">Web Design</span>
-                    <h2 class="text-3xl md:text-4xl font-bold mt-2 text-white">Websites & Landing Pages</h2>
-                </div>
-                <div class="flex space-x-3 mt-4 md:mt-0">
-                    <button onclick="scrollSlider('slider-sites', 'left')" class="w-12 h-12 rounded-full border border-zinc-700 bg-white/5 text-white flex items-center justify-center hover:bg-[#8A2BE2] hover:border-[#8A2BE2] transition-all focus:outline-none shadow-md backdrop-blur-md">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <button onclick="scrollSlider('slider-sites', 'right')" class="w-12 h-12 rounded-full border border-zinc-700 bg-white/5 text-white flex items-center justify-center hover:bg-[#8A2BE2] hover:border-[#8A2BE2] transition-all focus:outline-none shadow-md backdrop-blur-md">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Slider Container Sites -->
-            <div id="slider-sites" class="slider-container flex overflow-x-auto space-x-6 pb-8 snap-x snap-mandatory cursor-grab active:cursor-grabbing select-none mb-24">
-                
-                <!-- Site 1: Personal Trainer -->
-                <div class="portfolio-item glass-card relative group rounded-2xl min-w-[85vw] md:min-w-[320px] snap-center shrink-0 h-[400px] flex flex-col items-center justify-center p-8 text-center border border-white/5 hover:border-[#8A2BE2]/50 transition-all hover:-translate-y-2">
-                    <div class="w-24 h-24 bg-zinc-900 rounded-full flex items-center justify-center mb-6 text-[#8A2BE2] group-hover:scale-110 transition-transform shadow-[0_0_30px_rgba(138,43,226,0.15)] border border-white/5">
-                        <i class="fas fa-dumbbell text-4xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-white mb-2">Página de Gustavo Carvalho</h3>
-                    <p class="text-gray-400 text-sm mb-8 uppercase tracking-wider font-semibold">Personal Trainer</p>
-                    <a href="https://gustavocarvalhotrainer.com/" target="_blank" class="px-8 py-3 bg-[#8A2BE2] text-white font-bold rounded-full hover:bg-purple-600 transition-all shadow-lg hover:shadow-purple-500/40 transform hover:scale-105">
-                        Visitar Página
-                    </a>
-                </div>
-
-                <!-- Site 2: Advogado -->
-                <div class="portfolio-item glass-card relative group rounded-2xl min-w-[85vw] md:min-w-[320px] snap-center shrink-0 h-[400px] flex flex-col items-center justify-center p-8 text-center border border-white/5 hover:border-[#8A2BE2]/50 transition-all hover:-translate-y-2">
-                    <div class="w-24 h-24 bg-zinc-900 rounded-full flex items-center justify-center mb-6 text-[#8A2BE2] group-hover:scale-110 transition-transform shadow-[0_0_30px_rgba(138,43,226,0.15)] border border-white/5">
-                        <i class="fas fa-scale-balanced text-4xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-white mb-2">Página de Natan Almeida</h3>
-                    <p class="text-gray-400 text-sm mb-8 uppercase tracking-wider font-semibold">Advocacia</p>
-                    <a href="https://natanalmeidaadvocacia.com.br/" target="_blank" class="px-8 py-3 bg-[#8A2BE2] text-white font-bold rounded-full hover:bg-purple-600 transition-all shadow-lg hover:shadow-purple-500/40 transform hover:scale-105">
-                        Visitar Página
-                    </a>
-                </div>
-
-                <!-- Site 3: Nutricionista -->
-                <div class="portfolio-item glass-card relative group rounded-2xl min-w-[85vw] md:min-w-[320px] snap-center shrink-0 h-[400px] flex flex-col items-center justify-center p-8 text-center border border-white/5 hover:border-[#8A2BE2]/50 transition-all hover:-translate-y-2">
-                    <div class="w-24 h-24 bg-zinc-900 rounded-full flex items-center justify-center mb-6 text-[#8A2BE2] group-hover:scale-110 transition-transform shadow-[0_0_30px_rgba(138,43,226,0.15)] border border-white/5">
-                        <i class="fas fa-apple-whole text-4xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-white mb-2">Página de Laysa Tavares</h3>
-                    <p class="text-gray-400 text-sm mb-8 uppercase tracking-wider font-semibold">Nutricionista</p>
-                    <a href="https://laysatavaresnutri.vercel.app/" target="_blank" class="px-8 py-3 bg-[#8A2BE2] text-white font-bold rounded-full hover:bg-purple-600 transition-all shadow-lg hover:shadow-purple-500/40 transform hover:scale-105">
-                        Visitar Página
-                    </a>
-                </div>
-            </div>
-
-            <!-- ====== PARTE 2: VÍDEOS ====== -->
-            <div class="flex flex-col md:flex-row justify-between items-end mb-10">
-                <div>
-                    <span class="text-[#8A2BE2] font-bold tracking-wider uppercase text-sm">Videomaker</span>
-                    <h2 class="text-3xl md:text-4xl font-bold mt-2 text-white">Produções Audiovisuais</h2>
-                    <p class="text-gray-500 text-sm mt-2 md:hidden"><i class="fas fa-hand-pointer mr-1"></i> Arraste para o lado</p>
-                </div>
-                
-                <div class="flex space-x-3 mt-4 md:mt-0">
-                    <button onclick="scrollSlider('slider-videos', 'left')" class="w-12 h-12 rounded-full border border-zinc-700 bg-white/5 text-white flex items-center justify-center hover:bg-[#8A2BE2] hover:border-[#8A2BE2] transition-all focus:outline-none shadow-md backdrop-blur-md">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <button onclick="scrollSlider('slider-videos', 'right')" class="w-12 h-12 rounded-full border border-zinc-700 bg-white/5 text-white flex items-center justify-center hover:bg-[#8A2BE2] hover:border-[#8A2BE2] transition-all focus:outline-none shadow-md backdrop-blur-md">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Slider Container Vídeos -->
-            <!-- SEM CLASSE REVEAL AQUI PARA EVITAR O EFEITO DE SUMIR -->
-            <div id="slider-videos" class="slider-container flex overflow-x-auto space-x-6 pb-8 snap-x snap-mandatory cursor-grab active:cursor-grabbing select-none">
-                
-                <!-- Video Item Template -->
-                <!-- Item 1 -->
-                <div class="portfolio-item relative group overflow-hidden rounded-xl min-w-[75vw] md:min-w-[280px] snap-center shrink-0 bg-zinc-900/50 border border-white/10 shadow-xl transition-all hover:border-[#8A2BE2]/50 glass-card"
-                     data-id="UqOTLXkvsak">
-                    <!-- Removed opacity-60 -->
-                    <div class="video-placeholder w-full h-[500px] bg-black/20 relative flex items-center justify-center cursor-pointer group pointer-events-none">
-                        <img src="https://img.youtube.com/vi/UqOTLXkvsak/maxresdefault.jpg" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Capa">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-50"></div>
-                        <div class="w-16 h-16 bg-[#8A2BE2] rounded-full flex items-center justify-center z-10 play-btn-pulse group-hover:scale-110 transition-transform shadow-[0_0_20px_rgba(138,43,226,0.6)]">
-                            <i class="fas fa-play text-white text-xl ml-1"></i>
-                        </div>
-                        <p class="absolute bottom-6 text-white font-bold text-xs tracking-[0.2em] z-10 border border-white/30 px-3 py-1 rounded-full backdrop-blur-sm">ASSISTIR</p>
-                    </div>
-                </div>
-
-                <!-- Item 2 -->
-                <div class="portfolio-item relative group overflow-hidden rounded-xl min-w-[75vw] md:min-w-[280px] snap-center shrink-0 bg-zinc-900/50 border border-white/10 shadow-xl transition-all hover:border-[#8A2BE2]/50 glass-card"
-                     data-id="vUSSiyW7NTI">
-                    <div class="video-placeholder w-full h-[500px] bg-black/20 relative flex items-center justify-center cursor-pointer group pointer-events-none">
-                        <img src="https://img.youtube.com/vi/vUSSiyW7NTI/maxresdefault.jpg" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Capa">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-50"></div>
-                        <div class="w-16 h-16 bg-[#8A2BE2] rounded-full flex items-center justify-center z-10 play-btn-pulse group-hover:scale-110 transition-transform shadow-[0_0_20px_rgba(138,43,226,0.6)]">
-                            <i class="fas fa-play text-white text-xl ml-1"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Item 3 -->
-                <div class="portfolio-item relative group overflow-hidden rounded-xl min-w-[75vw] md:min-w-[280px] snap-center shrink-0 bg-zinc-900/50 border border-white/10 shadow-xl transition-all hover:border-[#8A2BE2]/50 glass-card"
-                     data-id="mDVlFFU_pWA">
-                    <div class="video-placeholder w-full h-[500px] bg-black/20 relative flex items-center justify-center cursor-pointer group pointer-events-none">
-                        <img src="https://img.youtube.com/vi/mDVlFFU_pWA/maxresdefault.jpg" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Capa">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-50"></div>
-                        <div class="w-16 h-16 bg-[#8A2BE2] rounded-full flex items-center justify-center z-10 play-btn-pulse group-hover:scale-110 transition-transform shadow-[0_0_20px_rgba(138,43,226,0.6)]">
-                            <i class="fas fa-play text-white text-xl ml-1"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Item 4 -->
-                <div class="portfolio-item relative group overflow-hidden rounded-xl min-w-[75vw] md:min-w-[280px] snap-center shrink-0 bg-zinc-900/50 border border-white/10 shadow-xl transition-all hover:border-[#8A2BE2]/50 glass-card"
-                     data-id="nhs0Fd4z1NI">
-                    <div class="video-placeholder w-full h-[500px] bg-black/20 relative flex items-center justify-center cursor-pointer group pointer-events-none">
-                        <img src="https://img.youtube.com/vi/nhs0Fd4z1NI/maxresdefault.jpg" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Capa">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-50"></div>
-                        <div class="w-16 h-16 bg-[#8A2BE2] rounded-full flex items-center justify-center z-10 play-btn-pulse group-hover:scale-110 transition-transform shadow-[0_0_20px_rgba(138,43,226,0.6)]">
-                            <i class="fas fa-play text-white text-xl ml-1"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-        </div>
-    </section>
-
-    <!-- CTA Banner -->
-    <section class="py-20 bg-zinc-900/60 backdrop-blur-md border-t border-b border-white/5 relative">
-        <div class="max-w-4xl mx-auto px-4 text-center relative z-10 reveal">
-            <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white">Tem um projeto em mente?</h2>
-            <p class="text-gray-300 mb-10 text-lg font-light">Vamos tomar um café (virtual ou presencial) e discutir como transformar sua ideia em um vídeo ou site incrível.</p>
-            <a href="https://wa.me/5573981579948" target="_blank" class="inline-flex items-center bg-green-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-green-500 transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(34,197,94,0.4)]">
-                <i class="fab fa-whatsapp mr-3 text-2xl"></i> Falar no WhatsApp
-            </a>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contato" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
-                <div class="reveal">
-                    <span class="text-[#8A2BE2] font-bold tracking-wider uppercase text-sm">Contato</span>
-                    <h2 class="text-4xl md:text-5xl font-bold mt-2 text-white mb-6">Vamos Trabalhar Juntos?</h2>
-                    <p class="text-gray-300 mb-10 leading-relaxed text-lg font-light">
-                        Preencha o formulário ou entre em contato direto pelas redes sociais. Respondo geralmente em até 24 horas.
-                    </p>
-                    
-                    <div class="space-y-8">
-                        <div class="flex items-start space-x-5 group">
-                            <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#8A2BE2] shrink-0 group-hover:border-[#8A2BE2] transition-colors shadow-lg backdrop-blur-sm">
-                                <i class="fas fa-envelope text-xl"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-white font-bold text-lg mb-1">Email</h4>
-                                <p class="text-gray-400">vieiraaudiovisual05@gmail.com</p>
-                            </div>
-                        </div>
-                        
-                        <div class="pt-8 border-t border-white/10">
-                            <h4 class="text-white font-bold mb-6">Siga-me</h4>
-                            <div class="flex space-x-4">
-                                <a href="https://instagram.com/tiagovieira.films" target="_blank" class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-[#8A2BE2] hover:text-white hover:border-[#8A2BE2] transition-all duration-300 shadow-lg hover:shadow-purple-500/30 hover:-translate-y-1 backdrop-blur-sm"><i class="fab fa-instagram text-xl"></i></a>
-                                <a href="https://www.youtube.com/@TiagoVieiraVideomaker" target="_blank" class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-[#8A2BE2] hover:text-white hover:border-[#8A2BE2] transition-all duration-300 shadow-lg hover:shadow-purple-500/30 hover:-translate-y-1 backdrop-blur-sm"><i class="fab fa-youtube text-xl"></i></a>
-                                <a href="https://www.linkedin.com/in/tiago-vieira-aa63b3268" target="_blank" class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-[#8A2BE2] hover:text-white hover:border-[#8A2BE2] transition-all duration-300 shadow-lg hover:shadow-purple-500/30 hover:-translate-y-1 backdrop-blur-sm"><i class="fab fa-linkedin-in text-xl"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <form 
-                    action="https://formspree.io/f/mdkqdgyo" 
-                    method="POST" 
-                    class="bg-white/5 backdrop-blur-xl p-10 rounded-2xl shadow-2xl border border-white/10 reveal delay-200" 
-                    id="contact-form"
-                >
-                    <div class="mb-6">
-                        <label for="name" class="block text-sm font-bold text-gray-400 mb-2">Nome</label>
-                        <input type="text" id="name" name="name" required class="w-full bg-black/40 border border-white/10 text-white px-5 py-4 rounded-lg focus:outline-none focus:border-[#8A2BE2] focus:ring-1 focus:ring-[#8A2BE2] transition-all" placeholder="Seu nome">
-                    </div>
-                    <div class="mb-6">
-                        <label for="email" class="block text-sm font-bold text-gray-400 mb-2">Email</label>
-                        <input type="email" id="email" name="email" required class="w-full bg-black/40 border border-white/10 text-white px-5 py-4 rounded-lg focus:outline-none focus:border-[#8A2BE2] focus:ring-1 focus:ring-[#8A2BE2] transition-all" placeholder="seu@email.com">
-                    </div>
-                    <div class="mb-6">
-                        <label for="service" class="block text-sm font-bold text-gray-400 mb-2">Interesse</label>
-                        <select id="service" name="service" class="w-full bg-black/40 border border-white/10 text-white px-5 py-4 rounded-lg focus:outline-none focus:border-[#8A2BE2] focus:ring-1 focus:ring-[#8A2BE2] transition-all appearance-none cursor-pointer">
-                            <option value="Criação de Sites">Criação de Sites/Landing Pages</option>
-                            <option value="Cobertura de Eventos">Cobertura de Eventos</option>
-                            <option value="Vídeo Institucional">Vídeo Institucional</option>
-                            <option value="Social Media">Social Media</option>
-                            <option value="Outro">Outro</option>
-                        </select>
-                    </div>
-                    <div class="mb-8">
-                        <label for="message" class="block text-sm font-bold text-gray-400 mb-2">Mensagem</label>
-                        <textarea id="message" name="message" required rows="4" class="w-full bg-black/40 border border-white/10 text-white px-5 py-4 rounded-lg focus:outline-none focus:border-[#8A2BE2] focus:ring-1 focus:ring-[#8A2BE2] transition-all" placeholder="Conte um pouco sobre seu projeto..."></textarea>
-                    </div>
-                    <button type="submit" id="submit-btn" class="w-full bg-[#8A2BE2] text-white font-bold py-4 px-6 rounded-lg hover:bg-purple-700 transition-all uppercase tracking-wider shadow-lg hover:shadow-purple-500/40 transform hover:-translate-y-1">Enviar Mensagem</button>
-                    <p id="form-status" class="text-center mt-4 text-sm hidden"></p>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-black/80 backdrop-blur-md py-10 border-t border-white/5 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
-            <p class="text-gray-500 text-sm mb-4 md:mb-0">&copy; 2026 Tiago Vieira. Todos os direitos reservados.</p>
-            <div class="flex space-x-8 text-gray-500 text-sm">
-                <a href="#" class="hover:text-[#8A2BE2] transition-colors">Privacidade</a>
-                <a href="#" class="hover:text-[#8A2BE2] transition-colors">Termos</a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Mobile Menu Toggle
-        function toggleMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        }
-
-        // Sticky Navbar Effect
-        window.addEventListener('scroll', function() {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('bg-black/90', 'shadow-lg', 'border-b-[#8A2BE2]/30');
-                navbar.classList.remove('bg-black/70');
-            } else {
-                navbar.classList.remove('bg-black/90', 'shadow-lg', 'border-b-[#8A2BE2]/30');
-                navbar.classList.add('bg-black/70');
-            }
-        });
-
-        // Scroll Reveal Animation
-        function reveal() {
-            var reveals = document.querySelectorAll(".reveal");
-            for (var i = 0; i < reveals.length; i++) {
-                var windowHeight = window.innerHeight;
-                var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 150;
-                if (elementTop < windowHeight - elementVisible) {
-                    reveals[i].classList.add("active");
-                }
-            }
-        }
-        window.addEventListener("scroll", reveal);
-        reveal();
-
-        // Form Handling with Formspree AJAX
-        const form = document.getElementById("contact-form");
-        
-        async function handleSubmit(event) {
-            event.preventDefault();
-            const status = document.getElementById("form-status");
-            const btn = document.getElementById("submit-btn");
-            const originalBtnText = btn.innerText;
-            const data = new FormData(event.target);
-
-            btn.innerText = 'Enviando...';
-            btn.disabled = true;
-            btn.classList.add('opacity-70', 'cursor-not-allowed');
-
-            fetch(event.target.action, {
-                method: form.method,
-                body: data,
-                headers: { 'Accept': 'application/json' }
-            }).then(response => {
-                if (response.ok) {
-                    status.innerHTML = "Obrigado! Sua mensagem foi enviada com sucesso.";
-                    status.classList.remove('hidden', 'text-red-500');
-                    status.classList.add('text-green-500', 'font-bold');
-                    btn.innerText = 'Mensagem Enviada!';
-                    btn.classList.remove('bg-[#8A2BE2]');
-                    btn.classList.add('bg-green-600');
-                    form.reset();
-                    setTimeout(() => {
-                        btn.innerText = originalBtnText;
-                        btn.classList.add('bg-[#8A2BE2]');
-                        btn.classList.remove('bg-green-600');
-                        btn.disabled = false;
-                        btn.classList.remove('opacity-70', 'cursor-not-allowed');
-                        status.classList.add('hidden');
-                    }, 5000);
-                } else {
-                    response.json().then(data => {
-                        if (Object.hasOwn(data, 'errors')) {
-                            status.innerHTML = data["errors"].map(error => error["message"]).join(", ");
-                        } else {
-                            status.innerHTML = "Ops! Ocorreu um erro ao enviar o formulário.";
-                        }
-                        status.classList.remove('hidden', 'text-green-500');
-                        status.classList.add('text-red-500');
-                        btn.innerText = originalBtnText;
-                        btn.disabled = false;
-                        btn.classList.remove('opacity-70', 'cursor-not-allowed');
-                    })
-                }
-            }).catch(error => {
-                status.innerHTML = "Ops! Ocorreu um erro de conexão.";
-                status.classList.remove('hidden', 'text-green-500');
-                status.classList.add('text-red-500');
-                btn.innerText = originalBtnText;
-                btn.disabled = false;
-                btn.classList.remove('opacity-70', 'cursor-not-allowed');
-            });
-        }
-        form.addEventListener("submit", handleSubmit);
-
-        // --- Portfolio Navigation & Logic ---
-
-        function scrollSlider(sliderId, direction) {
-            const slider = document.getElementById(sliderId);
-            if (!slider) return;
-            const scrollAmount = 300; 
-            if (direction === 'left') {
-                slider.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-            } else {
-                slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-            }
-        }
-
-        // Video Click Loader Logic
-        document.querySelectorAll('.portfolio-item').forEach(item => {
-            item.addEventListener('click', function(e) {
-                // If dragged, do not open
-                if (this.dataset.isDragging === 'true') return;
-                // If it's a link (website portfolio), do nothing and let the link work
-                if (this.tagName === 'A') return;
-
-                const videoId = this.getAttribute('data-id');
-                if (!videoId) return;
-
-                // Load standard YouTube embed which usually allows playback on click
-                this.innerHTML = `
-                    <iframe 
-                        class="w-full h-[500px]" 
-                        src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&origin=${window.location.origin}" 
-                        title="YouTube video player" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                        allowfullscreen>
-                    </iframe>
-                `;
-            });
-        });
-
-        // Drag Logic
-        const sliders = document.querySelectorAll('.slider-container');
-
-        sliders.forEach(slider => {
-            let isDown = false;
-            let startX;
-            let scrollLeft;
-            let isDragging = false; 
-
-            slider.addEventListener('mousedown', (e) => {
-                if(e.target.tagName === 'IFRAME') return;
-                isDown = true;
-                isDragging = false; 
-                slider.classList.add('active'); 
-                slider.classList.remove('cursor-grab', 'snap-x', 'snap-mandatory'); 
-                slider.classList.add('cursor-grabbing');
-                startX = e.pageX - slider.offsetLeft;
-                scrollLeft = slider.scrollLeft;
-            });
-
-            const stopDragging = () => {
-                isDown = false;
-                slider.classList.remove('cursor-grabbing', 'active');
-                slider.classList.add('cursor-grab', 'snap-x', 'snap-mandatory');
-                setTimeout(() => {
-                    const items = slider.querySelectorAll('.portfolio-item');
-                    items.forEach(item => item.dataset.isDragging = 'false');
-                }, 50);
-            };
-
-            slider.addEventListener('mouseleave', stopDragging);
-            slider.addEventListener('mouseup', stopDragging);
-
-            slider.addEventListener('mousemove', (e) => {
-                if (!isDown) return;
-                e.preventDefault();
-                const x = e.pageX - slider.offsetLeft;
-                const walk = (x - startX) * 2; 
-                if (Math.abs(walk) > 5) {
-                    isDragging = true;
-                    const items = slider.querySelectorAll('.portfolio-item');
-                    items.forEach(item => item.dataset.isDragging = 'true');
-                }
-                slider.scrollLeft = scrollLeft - walk;
-            });
-        });
-    </script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/site.js" defer></script>
 </body>
-
 </html>
-
-
-
-
