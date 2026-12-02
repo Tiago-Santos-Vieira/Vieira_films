@@ -83,9 +83,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* a palavra gigante fica ATRÁS da foto */
 .topo_palavra{position:absolute;z-index:1;left:var(--borda);right:var(--borda);top:calc(var(--i) + 52px + clamp(110px,24vh,240px));display:flex;justify-content:center;font-weight:800;line-height:.8;letter-spacing:-.035em;color:var(--ouro-palavra);white-space:nowrap;user-select:none}
 .topo_palavra span{display:block;font-size:clamp(96px,19.4vw,340px);background:linear-gradient(180deg,#9a6bff 0%,#7A3BFF 45%,#5800E2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-/* cópia só com o contorno, POR CIMA da foto: some sobre as letras cheias e aparece vazada sobre o corpo */
-.topo_palavra--vazada{z-index:4;pointer-events:none}
-.topo_palavra--vazada span{background:none;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:clamp(1.5px,.16vw,2.5px) #b49bff}
+/* cópia só com o contorno, POR CIMA da foto. O contorno vem do filtro #contorno (borda interna da letra
+   inteira), e não de text-stroke, que desenha as sobreposições internas da fonte variável (os "riscos" no A e no T).
+   A máscara é o próprio recorte da foto (posição/tamanho pelo JS): o vazado só aparece em cima do corpo. */
+.topo_palavra--vazada{z-index:4;pointer-events:none;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:0 0;mask-size:0 0}
+.topo_palavra--vazada span{background:none;color:#c4adff;-webkit-text-fill-color:#c4adff;filter:url(#contorno)}
 .topo_foto{position:absolute;z-index:3;bottom:var(--i);left:0;right:0;margin-inline:auto;width:auto;height:min(calc(100% - var(--i) - 64px),880px);filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
 
 .topo_redes{position:absolute;z-index:4;left:var(--borda);bottom:calc(var(--i) + clamp(104px,16vh,150px));display:flex;gap:28px;list-style:none;padding:0}

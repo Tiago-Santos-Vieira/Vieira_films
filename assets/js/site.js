@@ -21,6 +21,22 @@
       if (cabe && mede) letra.style.fontSize = (parseFloat(getComputedStyle(letra).fontSize) * cabe / mede * .995) + 'px';
     });
   }
+  /* O vazado usa a foto recortada como máscara: acompanha a foto a cada quadro (ela se mexe com mouse e rolagem) */
+  var vazada = $('.topo_palavra--vazada'), foto = $('.topo_foto');
+  function mascara() {
+    if (!vazada || !foto) return;
+    var r = foto.getBoundingClientRect();
+    if (r.bottom > 0 && r.width) {
+      var p = vazada.getBoundingClientRect(), s = vazada.style;
+      var img = 'url("' + (foto.currentSrc || foto.src) + '")';
+      if (s.getPropertyValue('--m') !== img) { s.setProperty('--m', img); s.webkitMaskImage = s.maskImage = img; }
+      s.webkitMaskPosition = s.maskPosition = (r.left - p.left) + 'px ' + (r.top - p.top) + 'px';
+      s.webkitMaskSize = s.maskSize = r.width + 'px ' + r.height + 'px';
+    }
+    requestAnimationFrame(mascara);
+  }
+  requestAnimationFrame(mascara);
+
   encaixa();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(encaixa);
   addEventListener('resize', encaixa);
