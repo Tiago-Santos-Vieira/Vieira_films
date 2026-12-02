@@ -11,12 +11,15 @@
   var lenis = null;
 
   /* ---------- A palavra gigante ocupa a largura inteira da moldura ---------- */
-  var palavra = $('.topo_palavra'), letra = palavra && $('span', palavra);
+  /* são duas: a cheia atrás da foto e a vazada (só contorno) por cima */
+  var palavras = $$('.topo_palavra');
   function encaixa() {
-    if (!letra) return;
-    letra.style.fontSize = '';
-    var cabe = palavra.clientWidth, mede = letra.getBoundingClientRect().width;
-    if (cabe && mede) letra.style.fontSize = (parseFloat(getComputedStyle(letra).fontSize) * cabe / mede * .995) + 'px';
+    palavras.forEach(function (palavra) {
+      var letra = $('span', palavra); if (!letra) return;
+      letra.style.fontSize = '';
+      var cabe = palavra.clientWidth, mede = letra.getBoundingClientRect().width;
+      if (cabe && mede) letra.style.fontSize = (parseFloat(getComputedStyle(letra).fontSize) * cabe / mede * .995) + 'px';
+    });
   }
   encaixa();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(encaixa);
